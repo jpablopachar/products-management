@@ -1,0 +1,27 @@
+{
+	"mcpServers": {
+		"angular-cli": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@angular/cli",
+				"mcp"
+			],
+			"tools": [
+				"*"
+			]
+		},
+		"chrome-devtools": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"chrome-devtools-mcp@latest"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}
