@@ -39,12 +39,25 @@ Financial products management application for a Senior Angular technical assessm
 - Use a consistent authorId for CRUD requests.
 - Handle HTTP 206 validation responses as business errors.
 
-## Testing
+## Unit Testing
 
-- Use Vitest and Angular testing utilities.
-- Follow Arrange, Act, Assert.
-- Target at least 80% code coverage.
-- Mock external HTTP requests.
+- Use Vitest and Angular TestBed.
+- Follow the Arrange, Act, Assert (AAA) pattern.
+- Use descriptive test names in English.
+- Test public behavior instead of private implementation details.
+- Use vi.fn, vi.spyOn and typed mocks.
+- Use provideHttpClient and provideHttpClientTesting for HTTP tests.
+- Use HttpTestingController to verify HTTP contracts.
+- Use componentRef.setInput for Signal Inputs.
+- Prefer async/await and fixture.whenStable when appropriate.
+- Use deterministic dates and restore fake timers after each test.
+- Cover success, error, boundary and asynchronous scenarios.
+- Never execute real HTTP requests.
+- Never use any or weaken TypeScript and ESLint rules.
+- Keep spec files next to their source files.
+- Do not modify production code solely to increase coverage.
+- Target at least 80% coverage, prioritizing meaningful assertions.
+- Verify Angular and Vitest API signatures against the installed versions.
 
 ## Workflow
 

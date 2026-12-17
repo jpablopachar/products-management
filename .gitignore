@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Unit testing
+/coverage/
+/out-tsc/
+
+# Angular cache
+/.angular/cache/

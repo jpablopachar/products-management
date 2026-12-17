@@ -7,6 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:ci": "ng test --watch=false",
+    "test:coverage": "ng test --watch=false --coverage",
+    "test:file": "ng test --watch=false --include",
+    "quality": "npm run lint && npm run test:coverage && npm run build",
     "lint": "ng lint"
   },
   "private": true,
