@@ -1,0 +1,228 @@
+<section class="product-form-card">
+  <header class="product-form-card__header">
+    <h1>Formulario de Registro</h1>
+  </header>
+
+  <form
+    class="product-form"
+    novalidate
+    (submit)="onSubmit($event)"
+  >
+    <fieldset [disabled]="productForm().submitting()">
+      <div class="product-form__grid">
+        <!-- ID -->
+        <div class="form-field">
+          <label for="product-id" class="form-label">
+            ID
+          </label>
+
+          <input
+            id="product-id"
+            type="text"
+            class="form-control"
+            [formField]="productForm.id"
+            [attr.aria-invalid]="
+              productForm.id().touched() &&
+              productForm.id().invalid()
+            "
+            aria-describedby="product-id-status"
+          />
+
+          <div id="product-id-status" aria-live="polite">
+            @if (productForm.id().pending()) {
+              <span class="product-form__hint">
+                Verificando ID...
+              </span>
+            } @else if (productForm.id().touched()) {
+              @for (
+                error of productForm.id().errors();
+                track $index
+              ) {
+                <p class="form-error">
+                  {{ error.message }}
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Name -->
+        <div class="form-field">
+          <label for="product-name" class="form-label">
+            Nombre
+          </label>
+
+          <input
+            id="product-name"
+            type="text"
+            class="form-control"
+            [formField]="productForm.name"
+            [attr.aria-invalid]="
+              productForm.name().touched() &&
+              productForm.name().invalid()
+            "
+            aria-describedby="product-name-errors"
+          />
+
+          <div id="product-name-errors">
+            @if (productForm.name().touched()) {
+              @for (
+                error of productForm.name().errors();
+                track $index
+              ) {
+                <p class="form-error">
+                  {{ error.message }}
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-field">
+          <label for="product-description" class="form-label">
+            Descripción
+          </label>
+
+          <input
+            id="product-description"
+            type="text"
+            class="form-control"
+            [formField]="productForm.description"
+            [attr.aria-invalid]="
+              productForm.description().touched() &&
+              productForm.description().invalid()
+            "
+            aria-describedby="product-description-errors"
+          />
+
+          <div id="product-description-errors">
+            @if (productForm.description().touched()) {
+              @for (
+                error of productForm.description().errors();
+                track $index
+              ) {
+                <p class="form-error">
+                  {{ error.message }}
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Logo -->
+        <div class="form-field">
+          <label for="product-logo" class="form-label">
+            Logo
+          </label>
+
+          <input
+            id="product-logo"
+            type="text"
+            class="form-control"
+            [formField]="productForm.logo"
+            [attr.aria-invalid]="
+              productForm.logo().touched() &&
+              productForm.logo().invalid()
+            "
+            aria-describedby="product-logo-errors"
+          />
+
+          <div id="product-logo-errors">
+            @if (productForm.logo().touched()) {
+              @for (
+                error of productForm.logo().errors();
+                track $index
+              ) {
+                <p class="form-error">
+                  {{ error.message }}
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Release date -->
+        <div class="form-field">
+          <label for="date-release" class="form-label">
+            Fecha Liberación
+          </label>
+
+          <input
+            id="date-release"
+            type="date"
+            class="form-control"
+            [min]="today"
+            [formField]="productForm.dateRelease"
+            [attr.aria-invalid]="
+              productForm.dateRelease().touched() &&
+              productForm.dateRelease().invalid()
+            "
+            aria-describedby="date-release-errors"
+          />
+
+          <div id="date-release-errors">
+            @if (productForm.dateRelease().touched()) {
+              @for (
+                error of productForm.dateRelease().errors();
+                track $index
+              ) {
+                <p class="form-error">
+                  {{ error.message }}
+                </p>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Revision date -->
+        <div class="form-field">
+          <label for="date-revision" class="form-label">
+            Fecha Revisión
+          </label>
+
+          <input
+            id="date-revision"
+            type="date"
+            class="form-control"
+            [value]="dateRevision()"
+            disabled
+          />
+        </div>
+      </div>
+    </fieldset>
+
+    @if (submissionError(); as error) {
+      <p class="form-error product-form__error" role="alert">
+        {{ error }}
+      </p>
+    }
+
+    <footer class="product-form__actions">
+      <button
+        type="button"
+        class="btn btn--secondary"
+        [disabled]="productForm().submitting()"
+        (click)="reset()"
+      >
+        Reiniciar
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn--primary"
+        [disabled]="
+          !productForm().valid() ||
+          productForm().pending() ||
+          productForm().submitting()
+        "
+      >
+        @if (productForm().submitting()) {
+          Enviando...
+        } @else {
+          Enviar
+        }
+      </button>
+    </footer>
+  </form>
+</section>

@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core'
+import { RouterLink } from '@angular/router'
 import { ProductTable } from '../../components/product-table/product-table'
 import { PAGE_SIZES, PageSize, ProductStore } from '../../state/product.store'
 
@@ -7,7 +8,7 @@ import { PAGE_SIZES, PageSize, ProductStore } from '../../state/product.store'
  * Permite cargar los productos y actualizar el tamaño de página utilizado por la tienda.
  */
 @Component({
-  imports: [ProductTable],
+  imports: [ProductTable, RouterLink],
   providers: [ProductStore],
   selector: 'app-product-list',
   styleUrl: './product-list.scss',

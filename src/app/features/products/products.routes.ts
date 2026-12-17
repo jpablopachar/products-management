@@ -19,4 +19,12 @@ export const PRODUCTS_ROUTES: Routes = [
         (m) => m.ProductList,
       ),
   },
+  {
+    path: 'create',
+    title: 'Registro de producto financiero',
+    loadComponent: () =>
+      import('./pages/product-create/product-create').then(
+        (m) => m.ProductCreate,
+      ),
+  },
 ];

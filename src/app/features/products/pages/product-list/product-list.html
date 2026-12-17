@@ -11,6 +11,12 @@
       [value]="store.searchTerm()"
       (input)="store.setSearchTerm(searchInput.value)"
     />
+    <a
+      class="btn btn--primary"
+      routerLink="/products/create"
+    >
+        Agregar
+    </a>
   </div>
 
   <div class="product-list__content">
