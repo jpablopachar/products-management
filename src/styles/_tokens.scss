@@ -1,0 +1,57 @@
+:root {
+    // Colors
+    --color-primary: #ffdd00;
+    --color-primary-hover: #ebcc00;
+    --color-brand: #0f265c;
+
+    --color-secondary: #e9ecf3;
+    --color-secondary-hover: #dce1eb;
+
+    --color-background: #f4f6f9;
+    --color-surface: #ffffff;
+    --color-text: #212529;
+    --color-text-muted: #6b7280;
+    --color-border: #d1d5db;
+    --color-error: #c62828;
+    --color-success: #18794e;
+    --color-disabled: #f1f2f4;
+    --color-skeleton: #e2e5eb;
+
+    // Typography
+    --font-family: Arial, Helvetica, sans-serif;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    // Spacing
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+
+    // Border radius
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-full: 9999px;
+
+    // Layout
+    --header-height: 72px;
+    --container-max-width: 1200px;
+    --control-height: 44px;
+
+    // Transitions
+    --transition-duration: 150ms;
+}
