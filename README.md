@@ -1,59 +1,118 @@
-# ProductsManagement
+# Products Management
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.0.
+Aplicación web para consultar, crear, editar y eliminar productos financieros. La interfaz permite buscar productos, cambiar el numero de resultados mostrados, validar formularios y gestionar los estados de carga, error y confirmación.
 
-## Development server
+## Tecnologías usadas
 
-To start a local development server, run:
+- Angular 22.1
+- TypeScript 6
+- RxJS 7
+- SCSS
+- Angular Signals y Signal Forms
+- Angular Router
+- Angular HTTP Client
+- Vitest 4
+- ESLint y Angular ESLint
+- Prettier
+- npm
 
-```bash
-ng serve
-```
+## Requisitos de instalación
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js compatible con Angular 22. Se recomienda Node.js 22 LTS.
+- npm.
+- La API REST disponible en `http://localhost:3002`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Instala las dependencias con:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Antes de ejecutar las solicitudes CRUD, reemplaza el valor `YOUR_AUTHOR_ID` en `src/app/app.config.ts` por un identificador de autor valido. El mismo identificador se envía automaticamente mediante el interceptor HTTP a las rutas `/bp/products`.
 
-## Running unit tests
+Si la API utiliza otra dirección, modifica `apiUrl` en `src/environments/environment.base.ts`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Comandos de ejecución
+
+Inicia el servidor de desarrollo:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+La aplicación queda disponible en `http://localhost:4200/`.
 
-For end-to-end (e2e) testing, run:
+Genera una compilación de producción:
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Los artefactos se generan en `dist/products-management/browser/`.
 
-## Additional Resources
+Para compilar continuamente en modo desarrollo:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm run watch
+```
+
+Ejecuta ESLint:
+
+```bash
+npm run lint
+```
+
+## Ejecucion de pruebas unitarias y cobertura
+
+Inicia Vitest en modo interactivo:
+
+```bash
+npm test
+```
+
+Ejecuta todas las pruebas una sola vez:
+
+```bash
+npm run test:ci
+```
+
+Ejecuta pruebas de cobertura una sola vez:
+
+```bash
+npm run test:coverage
+```
+
+El reporte HTML se genera en `coverage/`. Tambien se producen reportes en texto, LCOV y JSON. La configuracion exige al menos 80% de statements, branches, functions y lines.
+
+Ejecuta una prueba o grupo mediante su patron:
+
+```bash
+npm run test:file -- "src/app/features/products/**/*.spec.ts"
+```
+
+Ejecuta las validaciones completas del proyecto:
+
+```bash
+npm run quality
+```
+
+## Arquitectura y decisiones tecnicas
+
+La aplicacion usa una organizacion orientada a caracteristicas:
+
+- `core/`: configuracion compartida de API e interceptores HTTP.
+- `features/products/`: gestion completa del dominio de productos, con componentes, paginas, acceso a datos, estado y utilidades.
+- `shared/ui/`: componentes reutilizables como cabecera, dialogo de confirmacion y skeleton.
+- `environments/`: configuracion base y reemplazo de entorno para desarrollo y produccion.
+
+Las rutas principales se cargan de forma diferida y las paginas utilizan componentes independientes. El estado de la lista se centraliza en `ProductStore` mediante signals y computed signals; las operaciones asincronas se mantienen separadas en `ProductApi`, que transforma DTOs al modelo interno.
+
+Las decisiones relevantes son:
+
+- Signal Forms para formularios tipados y validacion reactiva.
+- `HttpClient` con un interceptor funcional que adjunta `authorId` a las solicitudes de productos.
+- Tratamiento de respuestas HTTP 206 como errores de validacion de negocio mediante `ProductValidationError`.
+- Estado derivado con computed signals para busqueda, paginacion y resultados visibles.
+- Lazy loading de rutas y carga diferida de paginas para reducir el codigo inicial.
+- SCSS modular sin frameworks CSS ni componentes de interfaz preconstruidos.
+- Vitest con HTTP Testing y TestBed para probar comportamiento publico, contratos HTTP y estados asincronos.

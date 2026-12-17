@@ -16,8 +16,10 @@ export const authorIdInterceptor: HttpInterceptorFn = (request, next) => {
 
   const productsUrl = `${baseUrl}/bp/products`;
   const requestUrl = request.url.split('?')[0];
+  const isProductsRequest =
+    requestUrl === productsUrl || requestUrl.startsWith(`${productsUrl}/`);
 
-  if (requestUrl !== productsUrl) {
+  if (!isProductsRequest) {
     return next(request);
   }
 
