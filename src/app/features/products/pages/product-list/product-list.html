@@ -1,0 +1,61 @@
+<section class="product-list" aria-label="Listado de productos financieros">
+  <div class="product-list__toolbar">
+    <label for="product-search" class="sr-only"> Buscar productos financieros </label>
+
+    <input
+      #searchInput
+      id="product-search"
+      type="search"
+      class="form-control product-list__search"
+      placeholder="Search..."
+      [value]="store.searchTerm()"
+      (input)="store.setSearchTerm(searchInput.value)"
+    />
+  </div>
+
+  <div class="product-list__content">
+    @if (store.status() === 'error') {
+      <div class="product-list__error">
+        <p role="alert">{{ store.error() }}</p>
+
+        <button type="button" class="btn btn--secondary" (click)="store.loadProducts()">
+          Reintentar
+        </button>
+      </div>
+    } @else {
+      @if (store.isLoading()) {
+        <span class="sr-only" role="status"> Cargando productos financieros... </span>
+      }
+
+      <app-product-table [products]="store.visibleProducts()" [loading]="store.isLoading()" />
+
+      <footer class="product-list__footer">
+        <span class="product-list__results" aria-live="polite">
+          @if (store.isLoading()) {
+            Cargando...
+          } @else {
+            {{ store.visibleResults() }}
+            de {{ store.totalResults() }} resultados
+          }
+        </span>
+
+        <label for="page-size" class="sr-only"> Cantidad de registros </label>
+
+        <select
+          #pageSizeSelect
+          id="page-size"
+          class="form-control product-list__page-size"
+          [value]="store.pageSize()"
+          [disabled]="store.isLoading()"
+          (change)="onPageSizeChange(pageSizeSelect.value)"
+        >
+          @for (size of pageSizes; track size) {
+            <option [value]="size">
+              {{ size }}
+            </option>
+          }
+        </select>
+      </footer>
+    }
+  </div>
+</section>

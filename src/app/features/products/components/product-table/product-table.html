@@ -1,0 +1,73 @@
+<div class="table-container" [attr.aria-busy]="loading()">
+    <table class="product-table">
+        <caption class="sr-only">
+            Productos financieros
+        </caption>
+
+        <thead>
+        <tr>
+            <th scope="col">Logo</th>
+            <th scope="col">Nombre del producto</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">Fecha de liberación</th>
+            <th scope="col">Fecha de revisión</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @if (loading()) {
+            @for (row of skeletonRows; track row) {
+            <tr aria-hidden="true">
+                <td>
+                <app-skeleton width="40px" height="40px" [rounded]="true" />
+                </td>
+
+                @for (column of [1, 2, 3, 4]; track column) {
+                <td>
+                    <app-skeleton width="100%" height="16px" />
+                </td>
+                }
+            </tr>
+            }
+        } @else {
+            @for (product of products(); track product.id) {
+            <tr>
+                <td>
+                <div class="product-logo">
+                    <span aria-hidden="true">
+                    {{ product.name.slice(0, 2).toUpperCase() }}
+                    </span>
+
+                    <img
+                    #logo
+                    [src]="product.logo"
+                    alt=""
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                    (error)="logo.hidden = true"
+                    />
+                </div>
+                </td>
+
+                <td>{{ product.name }}</td>
+
+                <td>{{ product.description }}</td>
+
+                <td>
+                {{ product.dateRelease | date: 'dd/MM/yyyy' }}
+                </td>
+
+                <td>
+                {{ product.dateRevision | date: 'dd/MM/yyyy' }}
+                </td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="5" class="empty-state">No se encontraron productos financieros.</td>
+            </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
