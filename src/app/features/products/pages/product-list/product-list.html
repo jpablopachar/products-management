@@ -33,7 +33,7 @@
         <span class="sr-only" role="status"> Cargando productos financieros... </span>
       }
 
-      <app-product-table [products]="store.visibleProducts()" [loading]="store.isLoading()" />
+      <app-product-table [products]="store.visibleProducts()" [loading]="store.isLoading()" (deleteRequested)="openDeleteDialog($event)" />
 
       <footer class="product-list__footer">
         <span class="product-list__results" aria-live="polite">
@@ -65,3 +65,11 @@
     }
   </div>
 </section>
+<app-confirm-dialog
+  [message]="deleteMessage()"
+  [loading]="store.deleting()"
+  [error]="store.deleteError()"
+  loadingLabel="Eliminando..."
+  (confirmed)="confirmDelete()"
+  (closed)="onDeleteDialogClosed()"
+/>

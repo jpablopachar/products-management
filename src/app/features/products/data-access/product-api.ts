@@ -76,14 +76,13 @@ export class ProductApi {
    * Elimina un producto mediante su identificador.
    *
    * @param id Identificador del producto que se eliminará.
-   * @returns Observable con la respuesta textual emitida por la API.
+   * @returns Observable que se completa cuando la eliminación es exitosa.
    * @throws Propaga el error HTTP producido por la solicitud.
    */
-  delete(id: string): Observable<string> {
-    return this.http.delete(this.url, {
-      params: { id },
-      responseType: 'text',
-    });
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(
+    `${this.url}/${encodeURIComponent(id)}`,
+    );
   }
 
   /**

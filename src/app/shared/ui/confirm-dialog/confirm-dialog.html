@@ -1,0 +1,50 @@
+<dialog
+    #dialog
+    class="confirm-dialog"
+    aria-label="Confirmación"
+    [attr.aria-busy]="loading()"
+    (cancel)="onCancel($event)"
+    (close)="closed.emit()"
+>
+    <div class="confirm-dialog__content">
+        <p class="confirm-dialog__message">
+        {{ message() }}
+        </p>
+
+        @if (error(); as errorMessage) {
+        <p
+            class="form-error confirm-dialog__error"
+            role="alert"
+        >
+            {{ errorMessage }}
+        </p>
+        }
+
+        @if (loading()) {
+        <p role="status" class="sr-only">
+            {{ loadingLabel() }}
+        </p>
+        }
+    </div>
+
+    <footer class="confirm-dialog__actions">
+        <button
+        type="button"
+        class="btn btn--secondary"
+        autofocus
+        [disabled]="loading()"
+        (click)="cancel()"
+        >
+        {{ cancelLabel() }}
+        </button>
+
+        <button
+        type="button"
+        class="btn btn--primary"
+        [disabled]="loading()"
+        (click)="confirm()"
+        >
+        {{ loading() ? loadingLabel() : confirmLabel() }}
+        </button>
+    </footer>
+</dialog>

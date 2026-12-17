@@ -85,17 +85,25 @@
                         </svg>
                     </button>
                     <div
+                        #menu
                         popover="auto"
                         class="product-menu"
-                        [style.position-anchor]="'--product-anchor-' + $index"
                         [id]="'product-menu-' + $index"
-                    >
+                        >
                         <a
-                        class="product-menu__item"
-                        [routerLink]="['/products', product.id, 'edit']"
+                            class="product-menu__item"
+                            [routerLink]="['/products', product.id, 'edit']"
                         >
                             Editar
                         </a>
+
+                        <button
+                            type="button"
+                            class="product-menu__item"
+                            (click)="requestDelete(product, menu)"
+                        >
+                            Eliminar
+                        </button>
                     </div>
                 </td>
             </tr>

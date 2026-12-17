@@ -128,13 +128,21 @@
 
     &__item {
         display: block;
+        width: 100%;
         padding: var(--spacing-3);
 
+        border: 0;
+        background-color: transparent;
+
         color: var(--color-text);
+        font: inherit;
+        text-align: start;
         text-decoration: none;
 
+        cursor: pointer;
+
         &:hover {
-        background-color: var(--color-background);
+            background-color: var(--color-background);
         }
     }
 }
