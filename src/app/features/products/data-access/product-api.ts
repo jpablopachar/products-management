@@ -34,6 +34,15 @@ export class ProductApi {
   }
 
   /**
+   * Obtiene un producto por su identificador.
+   * @param id Identificador del producto que se desea obtener.
+   * @returns Observable con el producto correspondiente o undefined si no se encuentra.
+   */
+  getById(id: string): Observable<Product | undefined> {
+    return this.getAll().pipe(map((products) => products.find((product) => product.id === id)));
+  }
+
+  /**
    * Crea un nuevo producto.
    *
    * @param product Datos del producto que se enviarán a la API.

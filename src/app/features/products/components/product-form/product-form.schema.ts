@@ -2,6 +2,7 @@ import { rxResource } from '@angular/core/rxjs-interop'
 
 import {
   debounce,
+  disabled,
   maxLength,
   minLength,
   required,
@@ -10,9 +11,10 @@ import {
   validateAsync,
 } from '@angular/forms/signals'
 
+import { Signal } from '@angular/core'
 import { ProductApi } from '../../data-access/product-api'
 import { getToday } from '../../utils/product-date.utils'
-import { ProductFormModel } from './product-form.model'
+import { ProductFormMode, ProductFormModel } from './product-form.model'
 
 /**
  * Configura las reglas de validación del formulario de productos.
@@ -28,8 +30,10 @@ import { ProductFormModel } from './product-form.model'
 export function configureProductFormSchema(
   path: SchemaPathTree<ProductFormModel>,
   api: ProductApi,
+  mode: Signal<ProductFormMode>
 ): void {
   // ID
+  disabled(path.id, () => mode() === 'edit');
   required(path.id, {
     message: 'El ID es requerido',
   });

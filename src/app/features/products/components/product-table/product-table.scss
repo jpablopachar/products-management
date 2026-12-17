@@ -77,3 +77,64 @@
     text-align: center;
     color: var(--color-text-muted);
 }
+
+.product-table__actions {
+    width: 48px;
+    text-align: center;
+}
+
+.product-menu-trigger {
+    display: inline-grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+    border-radius: var(--radius-sm);
+
+    background-color: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    anchor-name: --product-menu-anchor;
+
+    &:hover {
+        background-color: var(--color-background);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+}
+
+.product-menu {
+    position: fixed;
+    position-anchor: --product-menu-anchor;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block;
+
+    margin: 0;
+    padding: var(--spacing-1);
+
+    min-width: 120px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    background-color: var(--color-surface);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+
+    &__item {
+        display: block;
+        padding: var(--spacing-3);
+
+        color: var(--color-text);
+        text-decoration: none;
+
+        &:hover {
+        background-color: var(--color-background);
+        }
+    }
+}

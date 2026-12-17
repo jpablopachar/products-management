@@ -27,4 +27,12 @@ export const PRODUCTS_ROUTES: Routes = [
         (m) => m.ProductCreate,
       ),
   },
+  {
+    path: ':id/edit',
+    title: 'Edición de producto financiero',
+    loadComponent: () =>
+      import('./pages/product-edit/product-edit').then(
+        (m) => m.ProductEdit,
+      ),
+  },
 ];
