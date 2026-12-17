@@ -1,3 +1,11 @@
+import { baseEnvironment } from './environment.base'
+
+/**
+ * Configuración del entorno de producción.
+ *
+ * Hereda la configuración base y habilita el modo de producción.
+ */
 export const environment = {
-  apiUrl: 'https://tribu-ti-staffing-desarrollo-afangwbmcrhucqfh.z01.azurefd.net/ipf-msa-productosfinancieros',
-};
+  ...baseEnvironment,
+  production: true,
+} as const;
